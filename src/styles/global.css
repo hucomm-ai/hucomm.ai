@@ -18,7 +18,7 @@
   --color-accent-warm: #c084fc;
   --color-accent-warm-glow: #c084fc30;
 
-  --font-display: "Instrument Serif", "Georgia", serif;
+  --font-display: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
   --font-body: "DM Sans", "Helvetica Neue", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", monospace;
 }
@@ -45,7 +45,7 @@ body {
 /* ── Typography ── */
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
