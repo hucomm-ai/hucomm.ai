@@ -1,0 +1,87 @@
+---
+const features = [
+  {
+    number: "01",
+    title: "Listen-in Mode",
+    description:
+      "Passive, always-on meeting transcription. Hucomm quietly joins your meetings, captures every word, and indexes it — no manual notes, no missed details.",
+    details: ["Real-time transcription", "Speaker identification", "Automatic topic tagging"],
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+  },
+  {
+    number: "02",
+    title: "Institutional Memory",
+    description:
+      "Every conversation becomes searchable knowledge. Semantic search across months of accumulated meetings — find that decision from three months ago in seconds.",
+    details: ["Semantic search", "Decision tracking", "Knowledge graph"],
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="13" y2="11"/></svg>`,
+  },
+  {
+    number: "03",
+    title: "Cross-Department Intelligence",
+    description:
+      "Break silos without compromising security. Hucomm connects dots between engineering, sales, product, and leadership — surfacing patterns no individual could see.",
+    details: ["Permission-aware sharing", "Cross-team insights", "Trend detection"],
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><line x1="12" y1="10" x2="5" y2="8"/><line x1="12" y1="10" x2="19" y2="8"/><line x1="12" y1="14" x2="5" y2="16"/><line x1="12" y1="14" x2="19" y2="16"/></svg>`,
+  },
+  {
+    number: "04",
+    title: "Smart Outputs",
+    description:
+      "From raw conversations to executive-ready intelligence. Automatic summaries, action items, trend reports, and proactive alerts — delivered where your team already works.",
+    details: ["Executive summaries", "Action item extraction", "Proactive alerts"],
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  },
+];
+---
+
+<section id="features" class="relative py-32 md:py-40">
+  <!-- Section header -->
+  <div class="max-w-6xl mx-auto px-6 mb-20 md:mb-28">
+    <div class="reveal max-w-2xl">
+      <p class="text-accent text-xs tracking-[0.3em] uppercase font-medium mb-4">Capabilities</p>
+      <h2 class="text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-text-primary mb-6">
+        Everything your organization<br />
+        <span class="text-text-muted italic">discusses, remembered.</span>
+      </h2>
+      <p class="text-text-secondary text-lg leading-relaxed">
+        Four integrated capabilities that transform how your company retains and uses knowledge.
+      </p>
+    </div>
+  </div>
+
+  <!-- Feature cards -->
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+      {features.map((feature, index) => (
+        <div class="reveal group relative rounded-2xl border border-border-subtle bg-surface/40 backdrop-blur-sm p-8 md:p-10 hover:border-border hover:bg-surface-hover/30 transition-all duration-500">
+          <!-- Corner accent -->
+          <div class="absolute top-0 right-0 w-24 h-24 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            <div class="absolute top-4 right-4 w-12 h-12 rounded-full bg-accent/5 blur-xl"></div>
+          </div>
+
+          <!-- Number -->
+          <span class="text-text-muted/40 font-mono text-xs tracking-wider mb-6 block">{feature.number}</span>
+
+          <!-- Icon -->
+          <div class="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6 text-accent-hover group-hover:bg-accent/15 group-hover:border-accent/30 transition-all duration-300">
+            <Fragment set:html={feature.icon} />
+          </div>
+
+          <!-- Content -->
+          <h3 class="text-2xl md:text-3xl text-text-primary mb-4">{feature.title}</h3>
+          <p class="text-text-secondary leading-relaxed mb-6">{feature.description}</p>
+
+          <!-- Detail pills -->
+          <div class="flex flex-wrap gap-2">
+            {feature.details.map((detail) => (
+              <span class="text-xs px-3 py-1 rounded-full border border-border-subtle text-text-muted bg-surface/50">
+                {detail}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

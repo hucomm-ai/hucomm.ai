@@ -1,0 +1,78 @@
+---
+const steps = [
+  {
+    step: "01",
+    title: "Invite Hucomm",
+    description: "Add Hucomm to your meetings like any other participant. It joins silently, listens, and transcribes.",
+  },
+  {
+    step: "02",
+    title: "Knowledge accumulates",
+    description: "Every meeting feeds into your organization's growing memory. Context builds over weeks and months.",
+  },
+  {
+    step: "03",
+    title: "Insights emerge",
+    description: "Ask questions, get summaries, spot trends. Hucomm translates technical to executive and back again.",
+  },
+];
+---
+
+<section id="how-it-works" class="relative py-32 md:py-40">
+  <!-- Divider line -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24 bg-gradient-to-b from-transparent via-border to-transparent"></div>
+
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal mb-20 md:mb-28">
+      <p class="text-accent text-xs tracking-[0.3em] uppercase font-medium mb-4">Process</p>
+      <h2 class="text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-text-primary">
+        Effortless by design
+      </h2>
+    </div>
+
+    <!-- Steps -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
+      {steps.map((item, index) => (
+        <div class="reveal relative">
+          <!-- Connector line (desktop) -->
+          {index < steps.length - 1 && (
+            <div class="hidden md:block absolute top-8 left-[calc(100%+8px)] w-[calc(100%-16px)] h-px">
+              <div class="w-full h-full bg-gradient-to-r from-border via-border-subtle to-transparent"></div>
+            </div>
+          )}
+
+          <!-- Step number -->
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-16 h-16 rounded-2xl border border-border bg-surface/60 flex items-center justify-center">
+              <span class="text-accent font-mono text-sm">{item.step}</span>
+            </div>
+            <!-- Connector line (mobile) -->
+            {index < steps.length - 1 && (
+              <div class="md:hidden flex-1 h-px bg-gradient-to-r from-border to-transparent"></div>
+            )}
+          </div>
+
+          <h3 class="text-2xl text-text-primary mb-3">{item.title}</h3>
+          <p class="text-text-secondary leading-relaxed">{item.description}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Elevator pitch block -->
+    <div class="reveal mt-24 md:mt-32 relative">
+      <div class="rounded-2xl border border-border-subtle bg-surface/30 backdrop-blur-sm p-10 md:p-14 relative overflow-hidden">
+        <!-- Decorative gradient -->
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-accent/5 to-transparent pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <p class="text-accent text-xs tracking-[0.3em] uppercase font-medium mb-6">The pitch</p>
+          <blockquote class="text-2xl md:text-3xl lg:text-4xl leading-snug text-text-primary font-display italic max-w-4xl">
+            "You get a new employee. It works 24/7. It never forgets.
+            It cross-references across departments. It translates
+            technical talk to executive level&thinsp;&mdash;&thinsp;and executive talk to technical level."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

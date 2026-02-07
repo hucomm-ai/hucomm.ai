@@ -1,0 +1,76 @@
+---
+---
+
+<section id="signup" class="relative py-32 md:py-40">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="reveal relative rounded-3xl border border-border-subtle overflow-hidden">
+      <!-- Background -->
+      <div class="absolute inset-0 bg-gradient-to-br from-surface via-surface/80 to-accent/5"></div>
+      <div class="absolute inset-0 gradient-mesh opacity-40"></div>
+
+      <!-- Content -->
+      <div class="relative z-10 px-8 py-16 md:px-16 md:py-24 text-center">
+        <p class="text-accent text-xs tracking-[0.3em] uppercase font-medium mb-4">Early Access</p>
+
+        <h2 class="text-4xl md:text-5xl lg:text-6xl leading-[1.05] text-text-primary mb-6">
+          Be the first to<br />
+          <span class="italic text-text-muted">never forget</span>
+        </h2>
+
+        <p class="text-text-secondary text-lg max-w-lg mx-auto mb-10 leading-relaxed">
+          We're onboarding a limited number of companies for early access.
+          Leave your email and we'll be in touch.
+        </p>
+
+        <!-- Form -->
+        <form id="signup-form" class="max-w-md mx-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="email"
+              name="email"
+              placeholder="your@company.com"
+              required
+              class="flex-1 px-5 py-3.5 rounded-full bg-void/60 border border-border text-text-primary placeholder:text-text-muted text-sm focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all duration-300"
+            />
+            <button
+              type="submit"
+              class="group relative px-7 py-3.5 rounded-full bg-accent text-white font-medium text-sm overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_var(--color-accent-glow)] whitespace-nowrap cursor-pointer"
+            >
+              <span class="relative z-10" id="btn-text">Get early access</span>
+              <div class="absolute inset-0 bg-gradient-to-r from-accent to-accent-warm opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+          </div>
+
+          <!-- Success message -->
+          <div id="signup-success" class="hidden mt-6">
+            <p class="text-accent text-sm flex items-center justify-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3.5 8 6.5 11 12.5 5" />
+              </svg>
+              Thanks! We'll be in touch soon.
+            </p>
+          </div>
+        </form>
+
+        <p class="text-text-muted text-xs mt-6">No spam. We'll only reach out when it's your turn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById("signup-form") as HTMLFormElement;
+  const btnText = document.getElementById("btn-text");
+  const success = document.getElementById("signup-success");
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    // Simulate submission (no backend yet)
+    if (btnText) btnText.textContent = "Sending...";
+
+    setTimeout(() => {
+      form.classList.add("hidden");
+      success?.classList.remove("hidden");
+    }, 800);
+  });
+</script>
